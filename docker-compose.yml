@@ -1,38 +1,53 @@
-
 services:
 
   java:
     build: ./app-java
     container_name: lab-java
+    restart: unless-stopped
     tty: true
 
   python:
     build: ./app-python
     container_name: lab-python
+    restart: unless-stopped
     tty: true
 
   node:
     build: ./app-node
     container_name: lab-node
+    restart: unless-stopped
     tty: true
 
   db:
     image: postgres:15
     container_name: lab-postgres
+    restart: unless-stopped
     environment:
       POSTGRES_USER: lab
       POSTGRES_PASSWORD: lab
       POSTGRES_DB: labdb
     ports:
       - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
   nginx:
     image: nginx:alpine
     container_name: lab-nginx
+    restart: unless-stopped
     ports:
       - "8080:80"
+    depends_on:
+      - java
+      - python
+      - node
 
   loader:
     image: alpine
     container_name: lab-loader
+    restart: unless-stopped
     tty: true
+    command: sh
+
+volumes:
+  postgres_data:
