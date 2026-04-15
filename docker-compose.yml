@@ -1,0 +1,38 @@
+
+services:
+
+  java:
+    build: ./app-java
+    container_name: lab-java
+    tty: true
+
+  python:
+    build: ./app-python
+    container_name: lab-python
+    tty: true
+
+  node:
+    build: ./app-node
+    container_name: lab-node
+    tty: true
+
+  db:
+    image: postgres:15
+    container_name: lab-postgres
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+      POSTGRES_DB: labdb
+    ports:
+      - "5432:5432"
+
+  nginx:
+    image: nginx:alpine
+    container_name: lab-nginx
+    ports:
+      - "8080:80"
+
+  loader:
+    image: alpine
+    container_name: lab-loader
+    tty: true
